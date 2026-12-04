@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artheel 🎯 — Конкурс прогнозистів</title>
+<style>
+  :root {
+    --bg:#0b0f17; --card:#131a26; --card2:#192233; --line:#243047;
+    --text:#eef2f7; --muted:#8fa0b8; --accent:#22c55e; --gold:#facc15; --silver:#cbd5e1; --bronze:#fb923c; --blue:#60a5fa;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:20px 14px 48px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; }
+  h1 { margin:0; font-size:24px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+  .nav-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { display:inline-block; background:var(--accent); color:#04130a; font-weight:700; text-decoration:none; padding:9px 13px; border-radius:10px; font-size:13px; }
+  .btn-ghost { background:var(--card2); color:var(--text); border:1px solid var(--line); }
+  .btn-jar { background:var(--gold); color:#181204; }
+  .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:18px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi-lbl { font-size:12px; color:var(--muted); }
+  .kpi-val { font-size:20px; font-weight:800; margin-top:4px; }
+  .kpi-val.gold { color:var(--gold); }
+  .kpi-val.green { color:var(--accent); }
+  .podium { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:20px; }
+  .podium-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .rank-1 { border-color:rgba(250,204,21,.55); background:linear-gradient(145deg,#1d2214,var(--card)); }
+  .medal { font-size:14px; font-weight:700; color:var(--gold); }
+  .p-name { font-size:17px; font-weight:700; margin-top:6px; }
+  .p-pts { font-size:28px; font-weight:800; color:var(--accent); margin:4px 0; }
+  .p-pts span { font-size:13px; font-weight:500; color:var(--muted); }
+  .p-meta { font-size:12px; color:var(--muted); }
+  .empty-banner { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:14px 16px; color:var(--muted); margin-bottom:18px; font-size:14px; line-height:1.5; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:18px; overflow-x:auto; }
+  h2 { margin:0 0 12px; font-size:16px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; min-width:600px; }
+  th, td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; user-select:none; white-space:nowrap; }
+  th:hover { color:var(--text); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td.pts { font-weight:800; color:var(--accent); }
+  .match-card { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .m-head { display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap; }
+  .m-date { color:var(--muted); font-size:12px; margin-top:3px; }
+  .tag { display:inline-block; font-size:11px; padding:3px 8px; border-radius:999px; font-weight:700; white-space:nowrap; }
+  .tag-joker { background:rgba(250,204,21,.18); color:var(--gold); border:1px solid rgba(250,204,21,.45); margin-left:6px; }
+  .tag-open { background:rgba(34,197,94,.16); color:#4ade80; }
+  .tag-live { background:rgba(248,113,113,.16); color:#fca5a5; }
+  .tag-done { background:rgba(96,165,250,.18); color:#93c5fd; }
+  .fee-grid { display:flex; flex-wrap:wrap; gap:6px; }
+  .fee-pill { font-size:12px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); }
+  .picks-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(285px,1fr)); gap:8px; }
+  .pick-chip { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:9px; padding:8px 11px; font-size:13px; }
+  .pick-exact { border-color:rgba(250,204,21,.6); background:rgba(250,204,21,.08); }
+  .pick-hit { border-color:rgba(34,197,94,.5); background:rgba(34,197,94,.08); }
+  .pick-miss { opacity:0.7; }
+  .pick-user { font-weight:600; color:var(--text); }
+  .pick-right { display:inline-flex; align-items:center; gap:6px; margin-left:auto; white-space:nowrap; }
+  .pick-val { color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .pick-pts { color:var(--accent); font-variant-numeric:tabular-nums; }
+  .pick-zero { color:var(--muted); font-size:12px; }
+  .past-tour { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--card2); }
+  .past-tour summary { cursor:pointer; font-size:14px; }
+  .rules { font-size:13px; color:var(--muted); line-height:1.6; }
+  .rules strong { color:var(--text); }
+  @media (max-width:600px) {
+    h1 { font-size:20px; }
+    .panel { padding:12px; }
+    .picks-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🎯 Artheel — Конкурс прогнозистів</h1>
+      <div class="sub">Грудень 2026 · Турів: 1 · Зіграно матчів: 0 · Оновлено: 2026-12-04 17:14</div>
+    </div>
+    <div class="nav-btns">
+      <a class="btn btn-ghost" href="./">⚽ Рейтинг команди</a>
+      <a class="btn btn-jar" href="https://send.monobank.ua/jar/5Qqs4Ah6Gt" target="_blank" rel="noopener">🏦 Банка (200 ₴)</a>
+    </div>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-lbl">Призовий фонд</div>
+      <div class="kpi-val gold">800 ₴</div>
+      <div class="sub">4 внесків · 🥇 400 ₴ · 🥈 240 ₴ · 🥉 160 ₴</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Учасників у таблиці</div>
+      <div class="kpi-val green">0</div>
+      <div class="sub">Внесок 200 ₴ / місяць</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Активний тур</div>
+      <div class="kpi-val" style="font-size:16px">1 тур · 05.12–06.12</div>
+      <div class="sub">Матчів: 10</div>
+    </div>
+  </div>
+
+  <div class="empty-banner">🎯 <strong>Конкурс прогнозистів стартує!</strong> Перші бали з’являться після завершення матчів 1-го туру. Вже здали прогнози: <strong>0</strong> · Призовий фонд: <strong>800 ₴</strong> (4 внесків по 200 ₴).</div>
+
+  <section class="panel">
+    <h2>🏆 Турнірна таблиця — Грудень 2026</h2>
+    <table id="pred-standings">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Учасник</th>
+          <th class="num">Очки ▾</th>
+          <th class="num">Ост. тур</th>
+          <th class="num">Точний (7)</th>
+          <th class="num">Різн/Ніч (4)</th>
+          <th class="num">Результат (2)</th>
+          <th class="num">⚽ Джокер</th>
+          <th class="num">Турів</th>
+        </tr>
+      </thead>
+      <tbody><tr><td colspan='9' style='color:var(--muted);text-align:center;padding:18px'>Таблиця наповниться, щойно учасники здадуть перші прогнози в @artheel_bot.</td></tr></tbody>
+    </table>
+  </section>
+
+  
+  <section class="panel">
+    <div class="m-head" style="margin-bottom:12px">
+      <div>
+        <h2 style="margin:0">🎯 1 тур · 05.12–06.12</h2>
+        <div class="sub">Дедлайн — початок кожного матчу окремо (Київ). До старту прогнози приховані 🔒</div>
+      </div>
+      <a class="btn" href="https://t.me/artheel_bot?start=prognoz" target="_blank" rel="noopener">🤖 Поставити в боті</a>
+    </div>
+    <div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>1. Челсі — Ліверпуль</strong> <span class="tag tag-joker">🏆 JOKER ×2</span>
+                      <div class="m-date">📅 05.12 14:30 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>2. Брентфорд — Манчестер Сіті</strong> 
+                      <div class="m-date">📅 05.12 22:00 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>3. АЗ Алкмар — ПСВ</strong> 
+                      <div class="m-date">📅 05.12 21:00 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>4. Тоттенгем — Арсенал</strong> <span class="tag tag-joker">🏆 JOKER ×2</span>
+                      <div class="m-date">📅 06.12 18:30 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>5. Атлетік — Реал Мадрид</strong> 
+                      <div class="m-date">📅 06.12 17:15 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>6. Атлетіко М — Бетіс</strong> 
+                      <div class="m-date">📅 06.12 22:00 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>7. Лаціо — Аталанта</strong> 
+                      <div class="m-date">📅 06.12 16:00 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>8. Буковина — Чорноморець</strong> 
+                      <div class="m-date">📅 06.12 15:30 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>9. Динамо К — Металіст 1925 (Харків)</strong> 
+                      <div class="m-date">📅 06.12 13:00 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div><div class="match-card">
+                  <div class="m-head">
+                    <div>
+                      <strong>10. Шальке — Боруссія Д</strong> 
+                      <div class="m-date">📅 06.12 16:30 (Київ)</div>
+                    </div>
+                    <div><span class="tag tag-open">🟢 Відкрито до старту</span></div>
+                  </div>
+                  <div style="margin-top:10px"><div class="sub">Поки ніхто не поставив на цей матч.</div></div>
+                </div>
+  </section>
+  
+
+  <section class="panel rules">
+    <strong>📖 Правила нарахування балів:</strong><br>
+    • Точний рахунок — <strong>7 балів</strong><br>
+    • Нічия (інший рахунок, напр. 1:1 при 2:2) або переможець + точна різниця м’ячів (напр. 2:0 при 3:1) — <strong>4 бали</strong><br>
+    • Лише вгаданий переможець — <strong>2 бали</strong><br>
+    • <strong>Матчі-джокери 🏆 (2 в турі):</strong> подвоюють бали за рахунок (<strong>14 / 8 / 4</strong>) + бонус <strong>+5 балів за кожен гол</strong> вгаданого гравця (дубль = +10, незалежно від результату матчу).<br>
+    • Ставки приймаються в приваті <strong>@artheel_bot</strong> і автоматично блокуються з початком кожного матчу.
+  </section>
+</div>
+<script>
+(function(){
+  const tbl = document.getElementById('pred-standings');
+  if (!tbl) return;
+  const tbody = tbl.querySelector('tbody');
+  let sortCol = 2, sortAsc = false;
+  tbl.querySelectorAll('thead th').forEach((th, idx) => {
+    if (idx === 0) return;
+    th.addEventListener('click', () => {
+      sortAsc = (sortCol === idx) ? !sortAsc : (idx === 1);
+      sortCol = idx;
+      const rows = Array.from(tbody.querySelectorAll('tr')).filter(r => r.cells.length > 2);
+      rows.sort((a, b) => {
+        const va = a.cells[idx].textContent.trim();
+        const vb = b.cells[idx].textContent.trim();
+        if (idx === 1) return sortAsc ? va.localeCompare(vb, 'uk') : vb.localeCompare(va, 'uk');
+        return sortAsc ? (parseFloat(va) - parseFloat(vb)) : (parseFloat(vb) - parseFloat(va));
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    });
+  });
+})();
+</script>
+</body>
+</html>
