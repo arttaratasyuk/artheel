@@ -45,22 +45,27 @@
   .match-card { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; }
   .m-head { display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap; }
   .m-date { color:var(--muted); font-size:12px; margin-top:3px; }
-  .tag { display:inline-block; font-size:11px; padding:3px 8px; border-radius:999px; font-weight:700; white-space:nowrap; }
+  .tag { display:inline-block; font-size:11px; padding:3px 8px; border-radius:999px; font-weight:700; white-space:nowrap; max-width:100%; }
   .tag-joker { background:rgba(250,204,21,.18); color:var(--gold); border:1px solid rgba(250,204,21,.45); margin-left:6px; }
   .tag-open { background:rgba(34,197,94,.16); color:#4ade80; }
   .tag-live { background:rgba(248,113,113,.16); color:#fca5a5; }
-  .tag-done { background:rgba(96,165,250,.18); color:#93c5fd; }
+  .tag-live-now { background:rgba(239,68,68,.24); color:#fecaca; border:1px solid rgba(248,113,113,.65); white-space:normal; line-height:1.35; animation:livepulse 1.8s ease-in-out infinite; }
+  @keyframes livepulse { 0%,100% { opacity:1; } 50% { opacity:.72; } }
+  .tag-done { background:rgba(96,165,250,.18); color:#93c5fd; white-space:normal; line-height:1.35; }
   .fee-grid { display:flex; flex-wrap:wrap; gap:6px; }
   .fee-pill { font-size:12px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); }
-  .picks-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(285px,1fr)); gap:8px; }
+  .picks-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:8px; }
   .pick-chip { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:9px; padding:8px 11px; font-size:13px; }
   .pick-exact { border-color:rgba(250,204,21,.6); background:rgba(250,204,21,.08); }
   .pick-hit { border-color:rgba(34,197,94,.5); background:rgba(34,197,94,.08); }
+  .pick-live-exact { border-color:rgba(250,204,21,.65); border-style:dashed; background:rgba(250,204,21,.07); }
+  .pick-live-hit { border-color:rgba(248,113,113,.45); border-style:dashed; background:rgba(248,113,113,.06); }
   .pick-miss { opacity:0.7; }
   .pick-user { font-weight:600; color:var(--text); }
   .pick-right { display:inline-flex; align-items:center; gap:6px; margin-left:auto; white-space:nowrap; }
   .pick-val { color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
   .pick-pts { color:var(--accent); font-variant-numeric:tabular-nums; }
+  .pick-live-pts { color:#fca5a5; font-weight:700; font-size:12px; font-variant-numeric:tabular-nums; }
   .pick-zero { color:var(--muted); font-size:12px; }
   .past-tour { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--card2); }
   .past-tour summary { cursor:pointer; font-size:14px; }
@@ -78,7 +83,7 @@
   <header>
     <div>
       <h1>🎯 Artheel — Конкурс прогнозистів</h1>
-      <div class="sub">Грудень 2026 · Турів: 1 · Зіграно матчів: 0 · Оновлено: 2026-12-04 22:27</div>
+      <div class="sub">Грудень 2026 · Турів: 1 · Зіграно матчів: 0 · Оновлено: 2026-12-04 22:33</div>
     </div>
     <div class="nav-btns">
       <a class="btn btn-ghost" href="./">⚽ Рейтинг команди</a>
