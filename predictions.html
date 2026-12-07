@@ -120,7 +120,7 @@
   <header>
     <div>
       <h1>🎯 Artheel — Конкурс прогнозистів</h1>
-      <div class="sub">Грудень 2026 · Турів: 3 · Зіграно матчів: 10 · Оновлено: 2026-12-07 22:03</div>
+      <div class="sub">Грудень 2026 · Турів: 3 · Зіграно матчів: 10 · Оновлено: 2026-12-07 22:10</div>
     </div>
     <div class="nav-btns">
       
@@ -558,7 +558,7 @@ function saveFolds(){
   const KEY = 'artheel_pred_me';
   function applyMe(uid){
     sels.forEach(s => {
-      if (!uid || s.querySelector('option[value="' + CSS.escape(uid) + '"]')) s.value = uid;
+      s.value = (uid && s.querySelector('option[value="' + CSS.escape(uid) + '"]')) ? uid : '';
     });
     document.querySelectorAll('tr[data-uid], .pick-chip[data-uid]').forEach(el => {
       el.classList.toggle('is-me', Boolean(uid && el.getAttribute('data-uid') === uid));
