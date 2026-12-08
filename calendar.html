@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artheel ⚽️ — Підписка на календар матчів</title>
+<style>
+  :root {
+    --bg:#0b0f17; --card:#131a26; --card2:#192233; --line:#243047;
+    --text:#eef2f7; --muted:#93a4bc; --accent:#22c55e; --accent-dark:#052e16;
+    --apple:#f8fafc;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:20px 14px 44px; line-height:1.45; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .back { display:inline-flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; font-size:13px; margin-bottom:14px; }
+  .back:hover { color:var(--text); }
+  .hero { background:linear-gradient(180deg,#162033 0%,#131a26 100%); border:1px solid var(--line); border-radius:16px; padding:22px 18px; margin-bottom:14px; }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); font-size:14px; margin:0; }
+  .btns { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+  .cta { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:12px; text-decoration:none; font-weight:700; font-size:15px; transition:transform .12s ease, opacity .12s ease; cursor:pointer; border:none; width:100%; text-align:left; font-family:inherit; }
+  .cta:active { transform:scale(0.99); }
+  .cta-apple { background:var(--apple); color:#0b0f17; }
+  .cta-google { background:var(--accent); color:var(--accent-dark); }
+  .cta-ics { background:var(--card2); color:var(--text); border:1px solid var(--line); font-weight:600; font-size:14px; }
+  .cta-meta { display:block; font-size:12px; font-weight:500; opacity:.78; margin-top:2px; }
+  .cta-arrow { font-size:18px; flex-shrink:0; }
+  .copy-row { display:flex; gap:8px; margin-top:10px; }
+  .copy-btn { flex:1; background:transparent; color:var(--muted); border:1px dashed var(--line); border-radius:10px; padding:10px 12px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .copy-btn:hover { color:var(--text); border-color:#3a4c6e; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:14px; }
+  h2 { margin:0 0 10px; font-size:16px; }
+  .hints { margin:0; padding-left:18px; color:var(--muted); font-size:13px; display:flex; flex-direction:column; gap:6px; }
+  .hints strong { color:var(--text); }
+  .m-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .m-row:last-child { border-bottom:none; }
+  .m-left { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; }
+  .m-date { color:var(--muted); font-variant-numeric:tabular-nums; min-width:86px; }
+  .tag { font-size:12px; padding:3px 9px; border-radius:999px; font-weight:600; white-space:nowrap; }
+  .tag-ok { background:rgba(34,197,94,.16); color:#4ade80; }
+  .tag-wait { background:rgba(148,163,184,.16); color:var(--muted); }
+  .muted { color:var(--muted); font-size:13px; }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← До рейтингу і матчів Artheel</a>
+
+  <section class="hero">
+    <h1>📅 Календар матчів Artheel</h1>
+    <p class="sub">Підпишись один раз — усі ігри R-CUP XXIII, час, локація та переноси оновлюватимуться у твоєму телефоні автоматично.</p>
+
+    <div class="btns">
+      <a class="cta cta-apple" href="webcal://arttaratasyuk.github.io/artheel/matches.ics">
+        <span>
+          🍎 iPhone / Mac (Apple Calendar)
+          <span class="cta-meta">1 тап → «Підписатися» · автооновлення і нагадування</span>
+        </span>
+        <span class="cta-arrow">→</span>
+      </a>
+
+      <a class="cta cta-google" href="https://calendar.google.com/calendar/render?cid=14b55591cecc04a5195f1f73991fbb55690ede9519eb52b448cbbb3c92b0d0e8%40group.calendar.google.com" target="_blank" rel="noopener">
+        <span>
+          📅 Google Calendar (Android / ПК)
+          <span class="cta-meta">1 клік → «Додати» · миттєві оновлення кожні 15 хв</span>
+        </span>
+        <span class="cta-arrow">↗</span>
+      </a>
+
+      <a class="cta cta-ics" href="https://arttaratasyuk.github.io/artheel/matches.ics">
+        <span>
+          📥 Файл .ics (Outlook або інший календар)
+          <span class="cta-meta">Пряме посилання на живий календарний потік</span>
+        </span>
+        <span class="cta-arrow">↓</span>
+      </a>
+    </div>
+
+    <div class="copy-row">
+      <button type="button" class="copy-btn" id="copyBtn" data-url="https://arttaratasyuk.github.io/artheel/matches.ics">📋 Скопіювати посилання на .ics (для ручного додавання)</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>💡 Що важливо знати</h2>
+    <ul class="hints">
+      <li><strong>Переноси та новий час:</strong> коли на R-CUP з’являється точний час гри або перенос, подія оновлюється сама без дублікатів.</li>
+      <li><strong>iPhone із Telegram:</strong> якщо кнопка Apple Calendar у вбудованому браузері Telegram не відкрила Календар — натисни значок Safari внизу й відкрий сторінку там.</li>
+      <li><strong>Локація:</strong> Манеж REJO-ВДНХ №1, Київ · тривалість 1 год · у кожній події є посилання на матч.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>🗓️ Майбутні матчі (12)</h2>
+    <div class="m-row">
+          <div class="m-left">
+            <span class="m-date">13.12 (НД)</span>
+            <span class="m-opp">vs <strong>ФК Сокіл (Чоповичі)</strong></span>
+          </div>
+          <span class="tag tag-ok">10:50</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">19.12 (СБ)</span>
+            <span class="m-opp">vs <strong>FC KYIV</strong></span>
+          </div>
+          <span class="tag tag-ok">11:45</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">03.01 (НД)</span>
+            <span class="m-opp">vs <strong>FC Rabona</strong></span>
+          </div>
+          <span class="tag tag-ok">17:15</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">10.01 (НД)</span>
+            <span class="m-opp">vs <strong>ФК Легіон</strong></span>
+          </div>
+          <span class="tag tag-ok">09:00</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">16.01 (СБ)</span>
+            <span class="m-opp">vs <strong>ФК Фокус</strong></span>
+          </div>
+          <span class="tag tag-ok">15:25</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">31.01 (НД)</span>
+            <span class="m-opp">vs <strong>НАШЕНСЬКІ</strong></span>
+          </div>
+          <span class="tag tag-ok">09:00</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">06.02 (СБ)</span>
+            <span class="m-opp">vs <strong>FRACTAL</strong></span>
+          </div>
+          <span class="tag tag-wait">час уточнюється</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">14.02 (НД)</span>
+            <span class="m-opp">vs <strong>Академ</strong></span>
+          </div>
+          <span class="tag tag-wait">час уточнюється</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">20.02 (СБ)</span>
+            <span class="m-opp">vs <strong>Центр Правової Допомоги</strong></span>
+          </div>
+          <span class="tag tag-wait">час уточнюється</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">28.02 (НД)</span>
+            <span class="m-opp">vs <strong>NOTARY TEAM</strong></span>
+          </div>
+          <span class="tag tag-wait">час уточнюється</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">06.03 (СБ)</span>
+            <span class="m-opp">vs <strong>Brooklyn</strong></span>
+          </div>
+          <span class="tag tag-wait">час уточнюється</span>
+        </div><div class="m-row">
+          <div class="m-left">
+            <span class="m-date">14.03 (НД)</span>
+            <span class="m-opp">vs <strong>FC Chabany</strong></span>
+          </div>
+          <span class="tag tag-wait">час уточнюється</span>
+        </div>
+  </section>
+
+  <div class="foot">Artheel ⚽️ · R-CUP XXIII · Автосинхронізація кожні 15 хвилин</div>
+</div>
+<script>
+const btn = document.getElementById('copyBtn');
+if (btn) {
+  btn.addEventListener('click', async () => {
+    const url = btn.dataset.url;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = '✅ Посилання скопійовано!';
+      setTimeout(() => { btn.textContent = '📋 Скопіювати посилання на .ics (для ручного додавання)'; }, 2500);
+    } catch {
+      prompt('Скопіюй посилання:', url);
+    }
+  });
+}
+</script>
+</body>
+</html>
