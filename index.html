@@ -17,6 +17,7 @@
   .sub { color:var(--muted); font-size:13px; margin-top:4px; }
   .btn { display:inline-block; background:var(--accent); color:#04130a; font-weight:700; text-decoration:none; padding:10px 14px; border-radius:10px; font-size:13px; }
   .btn-jar { background:#facc15; color:#181204; }
+  .btn-cal { background:#192233; color:#eef2f7; border:1px solid #334563; }
   .fee-grid { display:flex; flex-wrap:wrap; gap:8px; }
   .fee-pill { font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card2); }
   .fee-badge { display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; border:1px solid var(--line); white-space:nowrap; }
@@ -66,10 +67,11 @@
   <header>
     <div>
       <h1>⚽ Artheel — Рейтинг сезону</h1>
-      <div class="sub">R-CUP XXIII · Третя ліга · Матчів: 2 · Голосів: 26 · Оновлено: 2026-12-08 14:33</div>
+      <div class="sub">R-CUP XXIII · Третя ліга · Матчів: 2 · Голосів: 26 · Оновлено: 2026-12-08 14:49</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn btn-jar" href="predictions.html">🎯 Прогнози</a>
+      <a class="btn btn-cal" href="calendar.html">📅 У календар</a>
       <a class="btn" href="https://docs.google.com/spreadsheets/d/1G_OKhx7X78L5IBjoaqeuqHwkgL6jVvEAWe_atvKwHXc/edit" target="_blank">📊 Google Таблиця ↗</a>
     </div>
   </header>
@@ -393,7 +395,7 @@
   
 
   <section class="panel">
-    <h2>📅 Найближчий календар Artheel</h2>
+    <div class="m-head" style="margin-bottom:10px"><h2 style="margin:0">📅 Найближчий календар Artheel</h2><a class="m-link" href="calendar.html">➕ Додати собі в календар ↗</a></div>
     <div class="up-row">
             <span class="up-date">13.12.2026 (НД)</span>
             <span class="up-opp">vs <strong>ФК Сокіл (Чоповичі)</strong></span>
