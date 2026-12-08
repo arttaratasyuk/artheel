@@ -1,0 +1,323 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Artheel//R-CUP XXIII Calendar//UK
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Artheel ⚽️ — Матчі
+X-WR-CALNAME:Artheel ⚽️ — Матчі
+X-WR-CALDESC:Автоматичний розклад матчів кома
+ нди Artheel (R-CUP XXIII\, Третя ліга)
+X-WR-TIMEZONE:Europe/Kyiv
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VTIMEZONE
+TZID:Europe/Kyiv
+X-LIC-LOCATION:Europe/Kyiv
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0300
+TZNAME:EEST
+DTSTART:19700329T030000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0200
+TZNAME:EET
+DTSTART:19701025T040000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:rcup-match-2974329@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20261128T143000
+DTEND;TZID=Europe/Kyiv:20261128T153000
+SUMMARY:⚽ Artheel 0:6 Славутич
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 1 тур\nС
+ уперник: Славутич (Виїзний матч)\nРахунок
+ : Artheel 0:6 Славутич\nМатч на R-CUP: https://r-cup.com.ua/
+ match/2974329\nСайт Artheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974329
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974304@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20261206T080500
+DTEND;TZID=Europe/Kyiv:20261206T090500
+SUMMARY:⚽ Artheel 3:7 Irpin Fans
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 2 тур\nС
+ уперник: Irpin Fans (Виїзний матч)\nРахунок: Arth
+ eel 3:7 Irpin Fans\nМатч на R-CUP: https://r-cup.com.ua/match/297430
+ 4\nСайт Artheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974304
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974309@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20261213T105000
+DTEND;TZID=Europe/Kyiv:20261213T115000
+SUMMARY:⚽ Artheel — ФК Сокіл (Чоповичі)
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 3 тур\nС
+ уперник: ФК Сокіл (Чоповичі) (Домашній ма
+ тч)\nМатч на R-CUP: https://r-cup.com.ua/match/2974309\nСайт A
+ rtheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974309
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:⚽ Artheel — ФК Сокіл (Чоповичі)
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:⚽ Artheel — ФК Сокіл (Чоповичі)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974320@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20261219T114500
+DTEND;TZID=Europe/Kyiv:20261219T124500
+SUMMARY:⚽ Artheel — FC KYIV
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 4 тур\nС
+ уперник: FC KYIV (Виїзний матч)\nМатч на R-CUP: ht
+ tps://r-cup.com.ua/match/2974320\nСайт Artheel: https://arttaratasyuk.
+ github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974320
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:⚽ Artheel — FC KYIV
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:⚽ Artheel — FC KYIV
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974322@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20270103T171500
+DTEND;TZID=Europe/Kyiv:20270103T181500
+SUMMARY:⚽ Artheel — FC Rabona
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 6 тур\nС
+ уперник: FC Rabona (Домашній матч)\nМатч на R-CUP
+ : https://r-cup.com.ua/match/2974322\nСайт Artheel: https://arttaratas
+ yuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974322
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:⚽ Artheel — FC Rabona
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:⚽ Artheel — FC Rabona
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974335@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20270110T090000
+DTEND;TZID=Europe/Kyiv:20270110T100000
+SUMMARY:⚽ Artheel — ФК Легіон
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 7 тур\nС
+ уперник: ФК Легіон (Домашній матч)\nМатч н
+ а R-CUP: https://r-cup.com.ua/match/2974335\nСайт Artheel: https://ar
+ ttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974335
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:⚽ Artheel — ФК Легіон
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:⚽ Artheel — ФК Легіон
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974345@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20270116T152500
+DTEND;TZID=Europe/Kyiv:20270116T162500
+SUMMARY:⚽ Artheel — ФК Фокус
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 8 тур\nС
+ уперник: ФК Фокус (Виїзний матч)\nМатч на R
+ -CUP: https://r-cup.com.ua/match/2974345\nСайт Artheel: https://arttar
+ atasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974345
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:⚽ Artheel — ФК Фокус
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:⚽ Artheel — ФК Фокус
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974360@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;TZID=Europe/Kyiv:20270131T090000
+DTEND;TZID=Europe/Kyiv:20270131T100000
+SUMMARY:⚽ Artheel — НАШЕНСЬКІ
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 10 тур\n
+ Суперник: НАШЕНСЬКІ (Домашній матч)\nМатч
+  на R-CUP: https://r-cup.com.ua/match/2974360\nСайт Artheel: https:/
+ /arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974360
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:⚽ Artheel — НАШЕНСЬКІ
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:⚽ Artheel — НАШЕНСЬКІ
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974363@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:⚽ Artheel — FRACTAL (час уточнюється)
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 11 тур\n
+ Суперник: FRACTAL (Виїзний матч)\nЧас початку
+  ще не призначено на R-CUP — оновиться авто
+ матично.\nМатч на R-CUP: https://r-cup.com.ua/match/2974363\n
+ Сайт Artheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974363
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974374@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:⚽ Artheel — Академ (час уточнюється)
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 12 тур\n
+ Суперник: Академ (Домашній матч)\nЧас поч
+ атку ще не призначено на R-CUP — оновиться 
+ автоматично.\nМатч на R-CUP: https://r-cup.com.ua/match/2
+ 974374\nСайт Artheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974374
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974378@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:⚽ Artheel — Центр Правової Допомоги (ча
+ с уточнюється)
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 13 тур\n
+ Суперник: Центр Правової Допомоги (Виїзн
+ ий матч)\nЧас початку ще не призначено на 
+ R-CUP — оновиться автоматично.\nМатч на R-CUP:
+  https://r-cup.com.ua/match/2974378\nСайт Artheel: https://arttaratasy
+ uk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974378
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974388@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:⚽ Artheel — NOTARY TEAM (час уточнюється)
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 14 тур\n
+ Суперник: NOTARY TEAM (Домашній матч)\nЧас поча
+ тку ще не призначено на R-CUP — оновиться а
+ втоматично.\nМатч на R-CUP: https://r-cup.com.ua/match/297
+ 4388\nСайт Artheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974388
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974393@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:⚽ Artheel — Brooklyn (час уточнюється)
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 15 тур\n
+ Суперник: Brooklyn (Виїзний матч)\nЧас початк
+ у ще не призначено на R-CUP — оновиться авт
+ оматично.\nМатч на R-CUP: https://r-cup.com.ua/match/2974393
+ \nСайт Artheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974393
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rcup-match-2974296@artheel.rcup
+DTSTAMP:20261208T124923Z
+SEQUENCE:0
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:⚽ Artheel — FC Chabany (час уточнюється)
+DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 5 тур\nС
+ уперник: FC Chabany (Домашній матч)\nЧас почат
+ ку ще не призначено на R-CUP — оновиться ав
+ томатично.\nМатч на R-CUP: https://r-cup.com.ua/match/29742
+ 96\nСайт Artheel: https://arttaratasyuk.github.io/artheel/
+LOCATION:Манеж REJO-ВДНХ №1\, Київ
+URL:https://r-cup.com.ua/match/2974296
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
