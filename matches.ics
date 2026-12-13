@@ -62,29 +62,20 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rcup-match-2974309@artheel.rcup
-DTSTAMP:20261208T124923Z
-SEQUENCE:0
+DTSTAMP:20261213T094701Z
+SEQUENCE:1
 STATUS:CONFIRMED
 DTSTART;TZID=Europe/Kyiv:20261213T105000
 DTEND;TZID=Europe/Kyiv:20261213T115000
-SUMMARY:⚽ Artheel — ФК Сокіл (Чоповичі)
+SUMMARY:⚽ Artheel 1:8 ФК Сокіл (Чоповичі)
 DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 3 тур\nС
  уперник: ФК Сокіл (Чоповичі) (Домашній ма
- тч)\nМатч на R-CUP: https://r-cup.com.ua/match/2974309\nСайт A
- rtheel: https://arttaratasyuk.github.io/artheel/
+ тч)\nРахунок: Artheel 1:8 ФК Сокіл (Чоповичі)\nМ
+ атч на R-CUP: https://r-cup.com.ua/match/2974309\nСайт Artheel: h
+ ttps://arttaratasyuk.github.io/artheel/
 LOCATION:Манеж REJO-ВДНХ №1\, Київ
 URL:https://r-cup.com.ua/match/2974309
 TRANSP:OPAQUE
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:⚽ Artheel — ФК Сокіл (Чоповичі)
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:⚽ Artheel — ФК Сокіл (Чоповичі)
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rcup-match-2974320@artheel.rcup
