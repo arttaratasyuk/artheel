@@ -79,29 +79,19 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rcup-match-2974320@artheel.rcup
-DTSTAMP:20261208T124923Z
-SEQUENCE:0
+DTSTAMP:20261219T110300Z
+SEQUENCE:1
 STATUS:CONFIRMED
 DTSTART;TZID=Europe/Kyiv:20261219T114500
 DTEND;TZID=Europe/Kyiv:20261219T124500
-SUMMARY:⚽ Artheel — FC KYIV
+SUMMARY:⚽ Artheel 4:5 FC KYIV
 DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 4 тур\nС
- уперник: FC KYIV (Виїзний матч)\nМатч на R-CUP: ht
- tps://r-cup.com.ua/match/2974320\nСайт Artheel: https://arttaratasyuk.
- github.io/artheel/
+ уперник: FC KYIV (Виїзний матч)\nРахунок: Artheel
+  4:5 FC KYIV\nМатч на R-CUP: https://r-cup.com.ua/match/2974320\nС
+ айт Artheel: https://arttaratasyuk.github.io/artheel/
 LOCATION:Манеж REJO-ВДНХ №1\, Київ
 URL:https://r-cup.com.ua/match/2974320
 TRANSP:OPAQUE
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:⚽ Artheel — FC KYIV
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:⚽ Artheel — FC KYIV
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rcup-match-2974322@artheel.rcup
