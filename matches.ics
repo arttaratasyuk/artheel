@@ -95,29 +95,19 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rcup-match-2974322@artheel.rcup
-DTSTAMP:20261218T124701Z
-SEQUENCE:1
+DTSTAMP:20261227T161700Z
+SEQUENCE:2
 STATUS:CONFIRMED
 DTSTART;TZID=Europe/Kyiv:20261227T171500
 DTEND;TZID=Europe/Kyiv:20261227T181500
-SUMMARY:⚽ Artheel — FC Rabona
+SUMMARY:⚽ Artheel 1:3 FC Rabona
 DESCRIPTION:Турнір: R-CUP XXIII · Третя ліга\, 6 тур\nС
- уперник: FC Rabona (Домашній матч)\nМатч на R-CUP
- : https://r-cup.com.ua/match/2974322\nСайт Artheel: https://arttaratas
- yuk.github.io/artheel/
+ уперник: FC Rabona (Домашній матч)\nРахунок: Art
+ heel 1:3 FC Rabona\nМатч на R-CUP: https://r-cup.com.ua/match/297432
+ 2\nСайт Artheel: https://arttaratasyuk.github.io/artheel/
 LOCATION:Манеж REJO-ВДНХ №1\, Київ
 URL:https://r-cup.com.ua/match/2974322
 TRANSP:OPAQUE
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:⚽ Artheel — FC Rabona
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:⚽ Artheel — FC Rabona
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rcup-match-2974335@artheel.rcup
